@@ -1,0 +1,72 @@
+# ==================================
+# Compiled outputs & Build directories
+# ==================================
+*.class
+/target/
+/build/
+/out/
+bin/
+
+# ==================================
+# Package Files
+# ==================================
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+*.exe
+*.msi
+
+# ==================================
+# Logs & Crash reports
+# ==================================
+*.log
+hs_err_pid*
+replay_pid*
+
+# ==================================
+# IntelliJ IDEA
+# ==================================
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# ==================================
+# Eclipse
+# ==================================
+.classpath
+.project
+.settings/
+.apt_generated/
+.factorypath
+.springBeans
+
+# ==================================
+# Visual Studio Code
+# ==================================
+.vscode/
+
+# ==================================
+# NetBeans
+# ==================================
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# ==================================
+# OS generated files
+# ==================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

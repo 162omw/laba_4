@@ -42,7 +42,6 @@ public class EditTariffController {
     private void initialize() {
         discountComboBox.getItems().addAll("Без скидки (Обычный)", "Со скидкой (Льготный)");
 
-
         discountComboBox.valueProperty().addListener((observable, oldValue, newValue) -> {
             boolean isDiscount = "Со скидкой (Льготный)".equals(newValue);
             discountLabel.setVisible(isDiscount);
@@ -60,15 +59,14 @@ public class EditTariffController {
 
             if (tariff instanceof PrivilegedTariff) {
                 discountComboBox.setValue("Со скидкой (Льготный)");
-                // Достаем старую скидку, чтобы заполнить поле при редактировании
                 if (tariff.getDiscountStrategy() instanceof YesDiscountStrategy) {
                     YesDiscountStrategy strategy = (YesDiscountStrategy) tariff.getDiscountStrategy();
-                    discountField.setText(String.valueOf((int) strategy.getDiscountPercent()));
+                    discountField.setText(String.valueOf(strategy.getDiscountPercent())); // Убрали приведение типов
                 }
             } else {
                 discountComboBox.setValue("Без скидки (Обычный)");
             }
-            discountComboBox.setDisable(true);
+            // УДАЛЕНО: discountComboBox.setDisable(true); чтобы можно было менять тип тарифа
         } else {
             titleLabel.setText("Добавление тарифа");
             actionButton.setText("Добавить");
@@ -96,32 +94,24 @@ public class EditTariffController {
             }
 
             String type = discountComboBox.getValue();
-            double discount = 0;
+            int discount = 0; // Теперь используем int
 
-            // ПРОВЕРКА ДИАПАЗОНА СКИДКИ (ОТ 1 ДО 99)
             if ("Со скидкой (Льготный)".equals(type)) {
                 try {
-                    discount = Double.parseDouble(discountField.getText());
+                    discount = Integer.parseInt(discountField.getText()); // Парсим целое число
                     if (discount < 1 || discount > 99) {
                         throw new TariffException("Скидка должна быть от 1 до 99 процентов!");
                     }
                 } catch (NumberFormatException e) {
-                    throw new TariffException("Введите корректный процент скидки (число)!");
+                    throw new TariffException("Введите корректный процент скидки (целое число)!");
                 }
             }
 
-            if (isEditMode) {
-                tariff.setName(name);
-                tariff.setPrice(price);
-                if (tariff instanceof PrivilegedTariff) {
-                    tariff.setDiscountStrategy(new YesDiscountStrategy(discount));
-                }
+            // Мы всегда создаем новый объект, что позволяет без проблем изменять тип тарифа на лету
+            if ("Со скидкой (Льготный)".equals(type)) {
+                tariff = new PrivilegedTariff(name, price, discount);
             } else {
-                if ("Со скидкой (Льготный)".equals(type)) {
-                    tariff = new PrivilegedTariff(name, price, discount); // Передаем нашу скидку!
-                } else {
-                    tariff = new RegularTariff(name, price);
-                }
+                tariff = new RegularTariff(name, price);
             }
 
             isOkClicked = true;

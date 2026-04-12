@@ -1,7 +1,7 @@
 package models;
 
 public class PrivilegedTariff extends TariffBase {
-    public PrivilegedTariff(String name, double price, double discountPercent) {
+    public PrivilegedTariff(String name, double price, int discountPercent) {
         super(name, price, new YesDiscountStrategy(discountPercent));
     }
 

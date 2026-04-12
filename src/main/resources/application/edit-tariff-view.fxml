@@ -16,18 +16,23 @@
         </font>
     </Label>
 
-    <GridPane hgap="10" vgap="15" alignment="CENTER">
+    <GridPane hgap="10" vgap="15" alignment="CENTER" VBox.vgrow="ALWAYS">
+        <columnConstraints>
+            <ColumnConstraints hgrow="NEVER" minWidth="80.0" />
+            <ColumnConstraints hgrow="ALWAYS" minWidth="150.0" />
+        </columnConstraints>
+
         <Label text="Название:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-        <TextField fx:id="nameField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+        <TextField fx:id="nameField" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
         <Label text="Цена:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-        <TextField fx:id="priceField" promptText="От 1000 до 500000" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        <TextField fx:id="priceField" maxWidth="Infinity" promptText="От 1000 до 500000" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
         <Label text="Тип тарифа:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-        <ComboBox fx:id="discountComboBox" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+        <ComboBox fx:id="discountComboBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
         <Label fx:id="discountLabel" text="Скидка (%):" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-        <TextField fx:id="discountField" promptText="От 1 до 99" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+        <TextField fx:id="discountField" maxWidth="Infinity" promptText="От 1 до 99" GridPane.columnIndex="1" GridPane.rowIndex="3" />
     </GridPane>
 
     <HBox alignment="CENTER" spacing="15.0">

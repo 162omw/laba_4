@@ -1,13 +1,13 @@
 package models;
 
 public class YesDiscountStrategy implements DiscountStrategy {
-    private final double discountPercent;
+    private final int discountPercent;
 
-    public YesDiscountStrategy(double discountPercent) {
+    public YesDiscountStrategy(int discountPercent) {
         this.discountPercent = discountPercent;
     }
 
-    public double getDiscountPercent() {
+    public int getDiscountPercent() {
         return discountPercent;
     }
 
@@ -18,6 +18,6 @@ public class YesDiscountStrategy implements DiscountStrategy {
 
     @Override
     public String getStrategyName() {
-        return "Скидка " + (int) discountPercent + "%";
+        return "Скидка " + discountPercent + "%";
     }
 }

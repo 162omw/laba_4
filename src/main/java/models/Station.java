@@ -16,7 +16,7 @@ public class Station {
 
     public void addPrivilegedTariff(Direction direction,
                                     double price,
-                                    double discountPercent) throws TariffException {
+                                    int discountPercent) throws TariffException {
         if (direction == null) throw new TariffException("Направление не указано.");
         if (price <= 0) throw new TariffException("Цена билета должна быть > 0.");
 

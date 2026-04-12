@@ -33,6 +33,7 @@ public class MainController {
         priceColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
         discountColumn.setCellValueFactory(new PropertyValueFactory<>("discountName"));
         finalPriceColumn.setCellValueFactory(new PropertyValueFactory<>("finalPrice"));
+        tariffTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 
         tariffTable.setItems(tariffData);
     }
@@ -72,7 +73,8 @@ public class MainController {
                 stage.showAndWait();
 
                 if (controller.isOkClicked()) {
-                    tariffTable.refresh();
+                    int index = tariffData.indexOf(selected);
+                    tariffData.set(index, controller.getTariff());
                 }
             } catch (IOException e) {
                 e.printStackTrace();
@@ -102,8 +104,7 @@ public class MainController {
         if (file != null) {
             try (java.io.PrintWriter writer = new java.io.PrintWriter(new java.io.FileWriter(file))) {
                 for (TariffBase tariff : tariffData) {
-                    double discount = 0;
-                    // Если есть скидка, вытаскиваем ее процент
+                    int discount = 0;
                     if (tariff.getDiscountStrategy() instanceof models.YesDiscountStrategy) {
                         discount = ((models.YesDiscountStrategy) tariff.getDiscountStrategy()).getDiscountPercent();
                     }
@@ -135,8 +136,7 @@ public class MainController {
                         String type = parts[0];
                         String name = parts[1];
                         double price = Double.parseDouble(parts[2]);
-                        // Если файл старый (без скидки), по умолчанию ставим 15. Если новый - берем из файла.
-                        double discount = parts.length > 3 ? Double.parseDouble(parts[3]) : 15.0;
+                        int discount = parts.length > 3 ? (int) Double.parseDouble(parts[3]) : 15;
 
                         if ("Льготный".equals(type)) {
                             tariffData.add(new PrivilegedTariff(name, price, discount));
